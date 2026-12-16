@@ -473,6 +473,19 @@ entries:
   prometurbo:
   - apiVersion: v1
     appVersion: "8.0"
+    created: "2026-12-16T14:30:24.055283949-05:00"
+    description: A Helm chart for Turbonomic prometurbo metric server and data ingestion
+      framework probe
+    digest: 55f8e650ed7c1598ac0fc0b21ba3a04f0af659fa7671d8ec81d70c253298dde4
+    name: prometurbo
+    sources:
+    - https://github.com/turbonomic/prometurbo
+    - https://github.com/turbonomic/data-ingestion-framework
+    urls:
+    - https://ibm.github.io/turbonomic-container-platform/downloads/prometurbo/prometurbo-8.22.0.tgz
+    version: 8.22.0
+  - apiVersion: v1
+    appVersion: "8.0"
     created: "2026-11-11T12:52:07.61623824-05:00"
     description: A Helm chart for Turbonomic prometurbo metric server and data ingestion
       framework probe
@@ -1173,4 +1186,4 @@ entries:
     urls:
     - https://ibm.github.io/turbonomic-container-platform/downloads/data-ingestion-framework/turbodif-8.14.5.tgz
     version: 8.14.5
-generated: "2026-11-11T12:52:23.678413568-05:00"
+generated: "2026-12-16T14:30:24.05442766-05:00"
