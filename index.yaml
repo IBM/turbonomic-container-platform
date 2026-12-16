@@ -3,6 +3,15 @@ entries:
   kubeturbo:
   - apiVersion: v1
     appVersion: "8.0"
+    created: "2026-12-16T14:30:40.880056812-05:00"
+    description: A Helm chart for Turbonomic kubeturbo
+    digest: 4cd38ab81cac005962941c1e94b2abe3a84686f0d71e98382df4011242c318a1
+    name: kubeturbo
+    urls:
+    - https://ibm.github.io/turbonomic-container-platform/downloads/kubeturbo/kubeturbo-8.22.0.tgz
+    version: 8.22.0
+  - apiVersion: v1
+    appVersion: "8.0"
     created: "2026-11-11T12:52:23.679592449-05:00"
     description: A Helm chart for Turbonomic kubeturbo
     digest: 7ce2066dfdd0e348f86d1b4d263e84d5cc52d2ec90430f607f53bf4f6f39901f
@@ -1186,4 +1195,4 @@ entries:
     urls:
     - https://ibm.github.io/turbonomic-container-platform/downloads/data-ingestion-framework/turbodif-8.14.5.tgz
     version: 8.14.5
-generated: "2026-12-16T14:30:24.05442766-05:00"
+generated: "2026-12-16T14:30:40.878888109-05:00"
