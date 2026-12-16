@@ -15,7 +15,7 @@ spec:
           name: name
       metrics:
         - queries:
-            - promql: 'avg_over_time(((rate(collectd_virt_virt_cpu_total_total[10m]) / 1000000000) /on(host, plugin_instance) group_left() count by (host, plugin_instance) (collectd_virt_virt_vcpu_total))[10m:])'
+            - promql: 'clamp_max(avg_over_time(((rate(collectd_virt_virt_cpu_total_total[10m]) / 1000000000) /on(host, plugin_instance) group_left() count by (host, plugin_instance) (collectd_virt_virt_vcpu_total))[10m:]), 1)'
               type: used
           type: cpu
         - queries:
@@ -31,6 +31,17 @@ spec:
           label: project_id
           name: namespace
       metrics:
+        # Fraction (0-1) of all the host cores: the idle, iowait and steal percentages summed and
+        # divided by the number of CPUs (do not use avg over the matching series).
+        - queries:
+            - promql: '1 - sum by (host) (avg_over_time(collectd_cpu_percent{type_instance=~"idle|wait|steal"}[10m])) / count by (host) (collectd_cpu_percent{type_instance="idle"}) / 100'
+              type: used
+          type: pCpu
+        # Used memory in KB (collectd "used" excludes buffers, cache and reclaimable slab).
+        - queries:
+            - promql: 'avg_over_time(collectd_memory{type_instance="used"}[10m]) / 1024'
+              type: used
+          type: pMemory
         - queries:
             - promql: 'avg by (host) (label_replace(node_cpu_frequency_max_hertz, "host", "$1", "fqdn", "(.*)")) / 1000 / 1000'
               type: capacity

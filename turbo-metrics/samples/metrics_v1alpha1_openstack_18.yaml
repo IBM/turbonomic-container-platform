@@ -15,8 +15,10 @@ spec:
           label: resource_name
           name: name
       metrics:
+        # Fraction (0-1) of the VM vCPUs. Ceilometer updates the counter every polling interval, so
+        # the rate window is much longer than that interval and the result is capped at 1.
         - queries:
-            - promql: 'avg_over_time(vm:ceilometer_cpu:ratio1m[10m])'
+            - promql: 'clamp_max(sum by (resource, resource_name) (rate(ceilometer_cpu[20m])) / 1e9 / on(resource) group_left() max by (resource) (ceilometer_vcpus), 1)'
               type: used
           type: cpu
         - queries:
@@ -32,6 +34,17 @@ spec:
           label: project_id
           name: namespace
       metrics:
+        # Fraction (0-1) of all the host cores: the idle, iowait and steal rates summed and divided
+        # by the number of cores (do not use avg over the matching series).
+        - queries:
+            - promql: 'label_replace(1 - sum by (fqdn) (rate(node_cpu_seconds_total{mode=~"idle|iowait|steal"}[10m])) / count by (fqdn) (node_cpu_seconds_total{mode="idle"}), "host", "$1", "fqdn", "(.*)")'
+              type: used
+          type: pCpu
+        # Used memory in KB
+        - queries:
+            - promql: 'label_replace(max by (fqdn) (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / 1024, "host", "$1", "fqdn", "(.*)")'
+              type: used
+          type: pMemory
         - queries:
             - promql: 'avg by (host) (label_replace(node_cpu_frequency_max_hertz, "host", "$1", "fqdn", "(.*)")) / 1000 / 1000'
               type: capacity

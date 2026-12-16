@@ -81,8 +81,22 @@ spec:
       queries:
       - type: used
         promql: >-
-          (rate(px_volume_replica_reads_total[10m]) + rate(px_volume_replica_writes_total[10m]))
-            * on(volumeid) group_left() max by(volumeid) (px_volume_attached)
+          (
+            (rate(px_volume_replica_reads_total[10m]) + rate(px_volume_replica_writes_total[10m]))
+              * on(volumeid) group_left() max by(volumeid) (px_volume_attached)
+              * on(exported_namespace,pvc) group_left(storageclass)
+                max by(exported_namespace,pvc,storageclass) (
+                  label_replace(
+                    label_replace(kube_persistentvolumeclaim_info{storageclass!=""},
+                      "pvc", "$1", "persistentvolumeclaim", "(.+)"),
+                    "exported_namespace", "$1", "namespace", "(.+)"
+                  )
+                )
+          )
+          or on(volumeid,nodeID) (
+            (rate(px_volume_replica_reads_total[10m]) + rate(px_volume_replica_writes_total[10m]))
+              * on(volumeid) group_left() max by(volumeid) (px_volume_attached)
+          )
     - type: storageLatency
       queries:
       - type: used
